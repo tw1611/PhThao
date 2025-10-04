@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>PhThao w ThThao</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    body { margin:0; background:black; font-family:'Press Start 2P', cursive; overflow-x:hidden; }
+
+    /* Màn hình chào */
+    .welcome-screen {
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      background:black; display:flex; align-items:center; justify-content:center;
+      z-index:9999; opacity:1; transition: opacity 1s ease;
+      cursor:pointer; border:none;
+      touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+    }
+    .welcome-screen.hide { opacity:0; pointer-events:none; }
+
+    .welcome-text { font-size:22px; color:white; text-shadow:0 0 2px white,0 0 5px purple; text-align:center; }
+
+    /* Nội dung chính */
+    .main {
+      display:flex; flex-direction:column; align-items:center; padding:30px; min-height:100vh;
+      opacity:0; pointer-events:none; transition: opacity 1s ease;
+    }
+    .main.active { opacity:1; pointer-events:all; }
+
+    /* Avatar */
+    .avatar {
+      width:160px; height:160px; border-radius:50%;
+      background:url("https://i.pinimg.com/736x/b7/8c/b0/b78cb04b6a929b127e22cfa3cd14b11c.jpg") center/cover;
+      animation: glow 2s infinite alternate; margin-bottom:15px;
+    }
+
+    /* Title gõ chữ */
+    .title {
+      font-size:22px; text-align:center; min-height:28px; white-space:nowrap; overflow:hidden;
+    }
+    .title span {
+      display:inline-block; color:white;
+      text-shadow:0 0 1px white,0 0 3px purple;
+      animation: glowWhitePurple 1.5s infinite alternate;
+    }
+    @keyframes glowWhitePurple {
+      0% { color:white; text-shadow:0 0 2px white,0 0 5px purple; }
+      50% { color:white; text-shadow:0 0 3px white,0 0 8px purple; }
+      100% { color:white; text-shadow:0 0 2px white,0 0 5px purple; }
+    }
+
+    .subtitle { font-size:14px; color:#ccc; margin-bottom:20px; text-align:center; }
+
+    .socials { display:flex; gap:15px; margin-bottom:30px; }
+    .socials a img { width:28px; height:28px; filter:invert(1); transition: transform 0.2s; }
+    .socials a img:hover { transform:scale(1.2); }
+
+    .gallery { display:flex; gap:30px; margin-bottom:30px; justify-content:center; flex-wrap:wrap; }
+    .gallery a {
+      position:relative; display:block; width:45%; max-width:400px; aspect-ratio:4/3; border-radius:12px;
+      overflow:hidden; transition:transform 0.3s ease; animation:glow 2s infinite alternate;
+    }
+    .gallery a:hover { transform:scale(1.05); }
+    .gallery img { width:100%; height:100%; object-fit:cover; }
+    .gallery .info { position:absolute; bottom:10px; left:10px; color:white; font-size:12px; text-shadow:0 0 2px black; }
+
+    @keyframes glow { 0% { box-shadow:0 0 15px rgba(255,255,255,0.6),0 0 25px rgba(128,0,128,0.6); } 100% { box-shadow:0 0 35px rgba(255,255,255,1),0 0 65px rgba(128,0,128,1); } }
+
+    .spotify { width:100%; max-width:400px; }
+  </style>
+</head>
+<body>
+
+  <button class="welcome-screen" id="welcome">
+    <div class="welcome-text">PhThao w ThThao</div>
+  </button>
+
+  <div class="main" id="main">
+    <div class="avatar"></div>
+    <div class="title" id="typewriter"></div>
+    <div class="subtitle">Cặp đôi mãi trường tồn theo năm tháng</div>
+
+    <div class="socials">
+      <a href="https://www.facebook.com/emnhoanhnhjeuu/" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Facebook"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png" alt="Discord"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111668.png" alt="Tiktok"></a>
+      <a href="https://open.spotify.com/user" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111624.png" alt="Spotify"></a>
+      <a href="mailto:example@email.com"><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Mail"></a>
+    </div>
+
+    <div class="gallery">
+      <a href="https://www.facebook.com/emnhoanhnhjeuu/" target="_blank">
+        <img src="https://i.pinimg.com/736x/f0/12/69/f01269e061a52676c93812413fbf6f03.jpg" alt="PhThao">
+        <div class="info">PhThao</div>
+      </a>
+      <a href="https://www.facebook.com/thanh.thao.1327" target="_blank">
+        <img src="https://i.pinimg.com/736x/f0/47/7d/f0477dd5a7e8a1091cde8f674e923c41.jpg" alt="ThThao">
+        <div class="info">ThThao</div>
+      </a>
+    </div>
+
+    <div class="spotify">
+      <iframe style="border-radius:12px" 
+              src="https://open.spotify.com/embed/track/7l4lXk92jV4Eg2r8ZRel4K" 
+              width="100%" height="152" frameborder="0" 
+              allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+              loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const welcome = document.getElementById("welcome");
+    const main = document.getElementById("main");
+
+    function enterSite(e){
+      if(e) e.preventDefault();
+      welcome.classList.add('hide');
+      setTimeout(()=> main.classList.add('active'), 800); // fade-in chậm
+      loopTypewriter();
+    }
+
+    // Hỗ trợ cả click và touch (passive:false)
+    welcome.addEventListener('click', enterSite);
+    welcome.addEventListener('touchstart', function(e){
+      e.preventDefault();
+      enterSite();
+    }, {passive:false});
+
+    // Typewriter effect
+    const text="PhThao w ThThao";
+    const el=document.getElementById("typewriter");
+    let index=0, typing=true;
+
+    function loopTypewriter(){
+      el.innerHTML=""; index=0; type();
+    }
+
+    function type(){
+      if(typing){
+        if(index<text.length){
+          const span=document.createElement("span");
+          span.innerHTML=text.charAt(index)===" "?"&nbsp;":text.charAt(index);
+          el.appendChild(span);
+          index++;
+          setTimeout(type,150);
+        } else { typing=false; setTimeout(type,1000); }
+      } else {
+        if(index>0){ el.removeChild(el.lastChild); index--; setTimeout(type,100); }
+        else { typing=true; setTimeout(type,500); }
+      }
+    }
+  </script>
+</body>
+</html>
